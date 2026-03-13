@@ -281,7 +281,7 @@ app.get('/invoice/:orderId', async (c) => {
       <html>
       <head>
         <meta charset="UTF-8">
-        <title>Access Denied - Akasha Bhairava</title>
+        <title>Access Denied - Jeevanmukthi</title>
         <style>
           body { 
             font-family: Arial, sans-serif; 
@@ -482,7 +482,7 @@ app.post('/api/paywb/initiate', async (c) => {
       terNO: TerNO,
       'integration-type': 'Encode-Checkout', // Redirect customer to PayWB checkout page
       bill_ip: clientIP,
-      source_url: 'https://akashabhairava.com',
+      source_url: 'https://jeevanmukthi.com',
       bill_amt: order.total.toFixed(2),
       bill_currency: order.currency || 'USD',
       product_name: `Order ${order.order_number}`,
@@ -499,9 +499,9 @@ app.post('/api/paywb/initiate', async (c) => {
       bill_phone: order.customer_phone || '+10000000000',
       
       // Optional but recommended
-      webhook_url: 'https://akashabhairava.com/api/paywb/callback',
-      return_url: `https://akashabhairava.com/payment/callback?order_id=${order.id}`,
-      checkout_url: 'https://akashabhairava.com/checkout'
+      webhook_url: 'https://jeevanmukthi.com/api/paywb/callback',
+      return_url: `https://jeevanmukthi.com/payment/callback?order_id=${order.id}`,
+      checkout_url: 'https://jeevanmukthi.com/checkout'
     }
     
     console.log('=== PayWB Payment Initiation ===')
@@ -991,7 +991,7 @@ app.get('/payment/callback', (c) => {
   // If accessed via .pages.dev, redirect to custom domain (without www)
   if (host.includes('pages.dev')) {
     const queryParams = new URLSearchParams(c.req.url.split('?')[1] || '')
-    return c.redirect(`https://akashabhairava.com/payment/callback?${queryParams.toString()}`)
+    return c.redirect(`https://jeevanmukthi.com/payment/callback?${queryParams.toString()}`)
   }
   
   return c.html(getLayout('Payment Processing', getPaymentCallbackPage(orderId || '')))
@@ -1000,7 +1000,7 @@ app.get('/payment/callback', (c) => {
 // Invoice page - View and download invoice
 // About Page
 app.get('/about', (c) => {
-  return c.html(getLayout('About Akasha Bhairava', getAboutPage()))
+  return c.html(getLayout('About Jeevanmukthi', getAboutPage()))
 })
 
 // Contact Page
@@ -1107,8 +1107,8 @@ function getLayout(title: string, content: string) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${title} - Akasha Bhairava</title>
-    <meta name="description" content="Akasha Bhairava - Your Gateway to Divine Living. Spiritual products, books, programs, SEVA, and digital content for your enlightenment journey">
+    <title>${title} - Jeevanmukthi</title>
+    <meta name="description" content="Jeevanmukthi - Liberation Through Living. Spiritual products, books, programs, SEVA, and digital content for your enlightenment journey">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/axios@1.6.0/dist/axios.min.js"></script>
@@ -1119,14 +1119,14 @@ function getLayout(title: string, content: string) {
           extend: {
             colors: {
               kailasa: {
-                gold: '#D4AF37',
-                saffron: '#FF9933',
-                burgundy: '#800020',
-                cream: '#F5F5DC',
-                sage: '#9CAF88',
-                lotus: '#FFB3D9',
-                divine: '#E6E6FA',
-                sacred: '#8B4513'
+                gold: '#f59e0b',
+                saffron: '#f59e0b',
+                burgundy: '#1e3a5f',
+                cream: '#f8fafc',
+                sage: '#94a3b8',
+                lotus: '#7c3aed',
+                divine: '#fef3c7',
+                sacred: '#2563eb'
               }
             }
           }
@@ -1138,7 +1138,7 @@ function getLayout(title: string, content: string) {
       
       body {
         font-family: 'Lora', serif;
-        background: linear-gradient(135deg, #F5F5DC 0%, #E6E6FA 100%);
+        background: linear-gradient(135deg, #f8fafc 0%, #fef3c7 100%);
       }
       
       h1, h2, h3, h4, h5, h6, .heading-font {
@@ -1146,34 +1146,34 @@ function getLayout(title: string, content: string) {
       }
       
       .gradient-gold {
-        background: linear-gradient(135deg, #D4AF37 0%, #FFD700 100%);
+        background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
       }
       
       .gradient-divine {
-        background: linear-gradient(135deg, #E6E6FA 0%, #FFB3D9 50%, #FF9933 100%);
+        background: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #059669 100%);
       }
       
       .sacred-border {
         border: 2px solid #D4AF37;
-        box-shadow: 0 4px 6px rgba(212, 175, 55, 0.2);
+        box-shadow: 0 4px 6px rgba(245, 158, 11, 0.2);
       }
       
       .lotus-pattern {
         background-image: 
-          radial-gradient(circle at 20% 50%, rgba(255, 179, 217, 0.1) 0%, transparent 50%),
-          radial-gradient(circle at 80% 50%, rgba(230, 230, 250, 0.1) 0%, transparent 50%);
+          radial-gradient(circle at 20% 50%, rgba(124, 58, 237, 0.1) 0%, transparent 50%),
+          radial-gradient(circle at 80% 50%, rgba(37, 99, 235, 0.1) 0%, transparent 50%);
       }
       
       .btn-primary {
-        background: linear-gradient(135deg, #D4AF37 0%, #FFD700 100%);
-        color: #800020;
+        background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+        color: #1e3a5f;
         font-weight: 600;
         transition: all 0.3s ease;
       }
       
       .btn-primary:hover {
         transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
       }
       
       .card-hover {
@@ -1182,11 +1182,11 @@ function getLayout(title: string, content: string) {
       
       .card-hover:hover {
         transform: translateY(-5px);
-        box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);
       }
       
       .mandala-bg {
-        background-image: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" stroke="%23D4AF37" stroke-width="1" fill="none" opacity="0.1"/><circle cx="50" cy="50" r="30" stroke="%23D4AF37" stroke-width="1" fill="none" opacity="0.1"/><circle cx="50" cy="50" r="20" stroke="%23D4AF37" stroke-width="1" fill="none" opacity="0.1"/></svg>');
+        background-image: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" stroke="%23f59e0b" stroke-width="1" fill="none" opacity="0.1"/><circle cx="50" cy="50" r="30" stroke="%23f59e0b" stroke-width="1" fill="none" opacity="0.1"/><circle cx="50" cy="50" r="20" stroke="%23f59e0b" stroke-width="1" fill="none" opacity="0.1"/></svg>');
         background-size: 100px 100px;
       }
     </style>
@@ -1198,10 +1198,10 @@ function getLayout(title: string, content: string) {
             <div class="flex items-center justify-between py-4">
                 <div class="flex items-center space-x-4">
                     <a href="/" class="flex items-center space-x-3">
-                        <img src="/logo.png" alt="Akasha Bhairava" class="w-12 h-12 object-contain">
+                        <img src="/logo.png" alt="Jeevanmukthi" class="w-12 h-12 object-contain">
                         <div>
-                            <h1 class="heading-font text-xl font-bold text-kailasa-gold">Akasha Bhairava</h1>
-                            <p class="text-xs text-kailasa-cream">Your Gateway to Divine Living</p>
+                            <h1 class="heading-font text-xl font-bold text-kailasa-gold">Jeevanmukthi</h1>
+                            <p class="text-xs text-kailasa-cream">Liberation Through Living</p>
                         </div>
                     </a>
                 </div>
@@ -1245,9 +1245,9 @@ function getLayout(title: string, content: string) {
         <div class="container mx-auto px-4 py-12">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
                 <div>
-                    <h3 class="heading-font text-xl font-bold text-kailasa-gold mb-4">Akasha Bhairava</h3>
+                    <h3 class="heading-font text-xl font-bold text-kailasa-gold mb-4">Jeevanmukthi</h3>
                     <p class="text-kailasa-cream text-sm leading-relaxed">
-                        Your Gateway to Divine Living through the sacred wisdom of SPH Nithyananda Paramashivam.
+                        Liberation Through Living through the sacred wisdom of SPH Nithyananda Paramashivam.
                     </p>
                 </div>
                 
@@ -1279,7 +1279,7 @@ function getLayout(title: string, content: string) {
                         </li>
                         <li>
                             <i class="fas fa-envelope mr-2"></i>
-                            <a href="mailto:support@akashabhairava.com" class="hover:text-kailasa-gold transition">support@akashabhairava.com</a>
+                            <a href="mailto:support@jeevanmukthi.com" class="hover:text-kailasa-gold transition">support@jeevanmukthi.com</a>
                         </li>
                     </ul>
                     <div class="flex space-x-4 mt-4">
@@ -1292,7 +1292,7 @@ function getLayout(title: string, content: string) {
             </div>
             
             <div class="border-t border-kailasa-gold mt-8 pt-8 text-center text-sm text-kailasa-cream">
-                <p>&copy; 2026 Akasha Bhairava. All rights reserved. | Blessed by SPH Nithyananda Paramashivam</p>
+                <p>&copy; 2026 Jeevanmukthi. All rights reserved. | Blessed by SPH Nithyananda Paramashivam</p>
             </div>
         </div>
     </footer>
@@ -1333,10 +1333,10 @@ function getHomePage() {
         <div class="container mx-auto px-4">
             <div class="text-center max-w-4xl mx-auto">
                 <div class="mb-6">
-                    <img src="/logo.png" alt="Akasha Bhairava" class="mx-auto w-64 h-64 object-contain">
+                    <img src="/logo.png" alt="Jeevanmukthi" class="mx-auto w-64 h-64 object-contain">
                 </div>
                 <p class="text-3xl text-kailasa-sacred mb-4 italic font-bold">
-                    Your Gateway to Divine Living
+                    Liberation Through Living
                 </p>
                 <p class="text-lg text-gray-700 mb-8 leading-relaxed">
                     <strong>You have it!</strong> Welcome to the sacred marketplace of spiritual treasures. Discover books, digital content, programs, SEVA, and blessed items that nurture your journey to enlightenment under the divine guidance of SPH Nithyananda Paramashivam.
@@ -2528,7 +2528,7 @@ function getInvoiceHTML(order: any, items: any[]) {
     <html>
     <head>
       <meta charset="UTF-8">
-      <title>Invoice ${order.order_number} - Akasha Bhairava</title>
+      <title>Invoice ${order.order_number} - Jeevanmukthi</title>
       <script src="https://cdn.tailwindcss.com"></script>
       <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
       <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -2545,10 +2545,10 @@ function getInvoiceHTML(order: any, items: any[]) {
       <!-- Header -->
       <div class="flex justify-between items-start mb-8 pb-6 border-b-2 border-gray-300">
         <div>
-          <h1 class="text-3xl font-bold text-kailasa-burgundy mb-2">Akasha Bhairava</h1>
-          <p class="text-sm text-gray-600">Your Gateway to Divine Living</p>
+          <h1 class="text-3xl font-bold text-kailasa-burgundy mb-2">Jeevanmukthi</h1>
+          <p class="text-sm text-gray-600">Liberation Through Living</p>
           <p class="text-sm text-gray-600 mt-2">
-            support@akashabhairava.com<br/>
+            support@jeevanmukthi.com<br/>
             +1 713 832 1213
           </p>
         </div>
@@ -2633,8 +2633,8 @@ function getInvoiceHTML(order: any, items: any[]) {
 
       <!-- Footer -->
       <div class="text-center text-sm text-gray-600 pt-6 border-t border-gray-300">
-        <p class="mb-2">Thank you for your purchase from Akasha Bhairava!</p>
-        <p>For questions or support, contact us at support@akashabhairava.com or +1 713 832 1213</p>
+        <p class="mb-2">Thank you for your purchase from Jeevanmukthi!</p>
+        <p>For questions or support, contact us at support@jeevanmukthi.com or +1 713 832 1213</p>
         <p class="mt-4 text-xs">This is a computer-generated invoice and does not require a signature.</p>
       </div>
     </div>
@@ -2703,7 +2703,7 @@ function getPaymentCallbackPage(orderId: string) {
                         Payment Confirmed! 🙏
                     </h1>
                     <p class="text-lg text-gray-700 mb-4">
-                        Thank you for your purchase from Akasha Bhairava.
+                        Thank you for your purchase from Jeevanmukthi.
                     </p>
                     
                     <!-- Order Details -->
@@ -2747,7 +2747,7 @@ function getPaymentCallbackPage(orderId: string) {
                                     <i class="fas fa-download mr-2"></i>Digital products are now available for download
                                 </p>
                                 <p class="text-blue-800">
-                                    <i class="fas fa-headset mr-2"></i>For support: support@akashabhairava.com or +1 713 832 1213
+                                    <i class="fas fa-headset mr-2"></i>For support: support@jeevanmukthi.com or +1 713 832 1213
                                 </p>
                             </div>
                         </div>
@@ -2908,7 +2908,7 @@ function getAboutPage() {
             <div class="text-center mb-16">
                 <i class="fas fa-om text-8xl text-kailasa-gold mb-6"></i>
                 <h1 class="heading-font text-5xl md:text-6xl font-bold text-kailasa-burgundy mb-6">
-                    About Akasha Bhairava
+                    About Jeevanmukthi
                 </h1>
                 <p class="text-2xl text-kailasa-sacred italic mb-4">
                     The Divine Wish-Fulfilling Tree
@@ -2992,7 +2992,7 @@ function getAboutPage() {
                         Our Mission
                     </h2>
                     <p class="text-lg text-gray-700 leading-relaxed mb-4">
-                        Akasha Bhairava exists to fulfill the divine mandate: <strong>"Fulfilling Everyone's Desires and Riches"</strong>. Our mission is multifaceted:
+                        Jeevanmukthi exists to fulfill the divine mandate: <strong>"Fulfilling Everyone's Desires and Riches"</strong>. Our mission is multifaceted:
                     </p>
                     <div class="space-y-4">
                         <div class="flex items-start gap-4">
@@ -4687,8 +4687,8 @@ function getContactPage() {
                         </div>
                         <div>
                             <p class="font-bold text-kailasa-burgundy">Email:</p>
-                            <a href="mailto:support@akashabhairava.com" class="text-lg hover:text-kailasa-gold transition">
-                                support@akashabhairava.com
+                            <a href="mailto:support@jeevanmukthi.com" class="text-lg hover:text-kailasa-gold transition">
+                                support@jeevanmukthi.com
                             </a>
                         </div>
 
@@ -4764,13 +4764,13 @@ function getTermsPage() {
                 
                 <div class="bg-kailasa-cream border-2 border-kailasa-gold rounded-lg p-6 mb-6">
                     <p class="text-lg font-bold text-kailasa-burgundy">
-                        By accessing or using Akashabhairava.com, you agree to be bound by these Terms of Service.
+                        By accessing or using Jeevanmukthi.com, you agree to be bound by these Terms of Service.
                     </p>
                 </div>
 
                 <section>
                     <h2 class="heading-font text-2xl font-bold text-kailasa-burgundy mb-3">1. Services</h2>
-                    <p>Akashabhairava.com provides spiritual, educational, and devotional digital services and offerings. All services are provided "as is" and are intended for personal and spiritual development only.</p>
+                    <p>Jeevanmukthi.com provides spiritual, educational, and devotional digital services and offerings. All services are provided "as is" and are intended for personal and spiritual development only.</p>
                 </section>
 
                 <section>
@@ -4780,9 +4780,9 @@ function getTermsPage() {
 
                 <section>
                     <h2 class="heading-font text-2xl font-bold text-kailasa-burgundy mb-3">3. Payments</h2>
-                    <p>All payments are processed securely through third-party payment gateways. Akashabhairava.com does not store sensitive payment information.</p>
+                    <p>All payments are processed securely through third-party payment gateways. Jeevanmukthi.com does not store sensitive payment information.</p>
                     <div class="bg-red-50 border-2 border-red-300 rounded-lg p-4 mt-4">
-                        <p class="font-bold text-red-700 mb-2">All purchases made on Akashabhairava.com are FINAL:</p>
+                        <p class="font-bold text-red-700 mb-2">All purchases made on Jeevanmukthi.com are FINAL:</p>
                         <ul class="list-disc ml-6 space-y-1">
                             <li><strong>No refunds</strong></li>
                             <li><strong>No cancellations</strong></li>
@@ -4800,12 +4800,12 @@ function getTermsPage() {
 
                 <section>
                     <h2 class="heading-font text-2xl font-bold text-kailasa-burgundy mb-3">5. Intellectual Property</h2>
-                    <p>All content on this website is the property of Akashabhairava.com and may not be copied, reproduced, or distributed without written permission.</p>
+                    <p>All content on this website is the property of Jeevanmukthi.com and may not be copied, reproduced, or distributed without written permission.</p>
                 </section>
 
                 <section>
                     <h2 class="heading-font text-2xl font-bold text-kailasa-burgundy mb-3">6. Limitation of Liability</h2>
-                    <p>Akashabhairava.com shall not be liable for any indirect, incidental, or consequential damages arising from the use of its services.</p>
+                    <p>Jeevanmukthi.com shall not be liable for any indirect, incidental, or consequential damages arising from the use of its services.</p>
                 </section>
 
                 <section>
@@ -4816,7 +4816,7 @@ function getTermsPage() {
                 <section>
                     <h2 class="heading-font text-2xl font-bold text-kailasa-burgundy mb-3">8. Contact Information</h2>
                     <p>For questions about these Terms, please contact us at:</p>
-                    <p class="mt-2">Email: <a href="mailto:support@akashabhairava.com" class="text-kailasa-gold hover:underline">support@akashabhairava.com</a></p>
+                    <p class="mt-2">Email: <a href="mailto:support@jeevanmukthi.com" class="text-kailasa-gold hover:underline">support@jeevanmukthi.com</a></p>
                     <p>Phone: <a href="tel:+17138321213" class="text-kailasa-gold hover:underline">+1 713 832 1213</a></p>
                 </section>
             </div>
@@ -4865,7 +4865,7 @@ function getPrivacyPage() {
 
                 <section>
                     <h2 class="heading-font text-2xl font-bold text-kailasa-burgundy mb-3">4. Third-Party Services</h2>
-                    <p><strong>Payment processing is handled by third-party gateways.</strong> Akashabhairava.com is not responsible for their privacy practices. We do not store sensitive payment information on our servers.</p>
+                    <p><strong>Payment processing is handled by third-party gateways.</strong> Jeevanmukthi.com is not responsible for their privacy practices. We do not store sensitive payment information on our servers.</p>
                 </section>
 
                 <section>
@@ -4887,7 +4887,7 @@ function getPrivacyPage() {
                 <section>
                     <h2 class="heading-font text-2xl font-bold text-kailasa-burgundy mb-3">7. Contact Us</h2>
                     <p>If you have questions about this Privacy Policy, please contact us:</p>
-                    <p class="mt-2">Email: <a href="mailto:support@akashabhairava.com" class="text-kailasa-gold hover:underline">support@akashabhairava.com</a></p>
+                    <p class="mt-2">Email: <a href="mailto:support@jeevanmukthi.com" class="text-kailasa-gold hover:underline">support@jeevanmukthi.com</a></p>
                     <p>Phone: <a href="tel:+17138321213" class="text-kailasa-gold hover:underline">+1 713 832 1213</a></p>
                 </section>
             </div>
@@ -4916,7 +4916,7 @@ function getRefundPolicyPage() {
                     </div>
                     <div class="bg-white rounded-lg p-6 mb-4">
                         <p class="text-xl font-bold text-center text-kailasa-burgundy mb-4">
-                            All Purchases Made on Akashabhairava.com are Final
+                            All Purchases Made on Jeevanmukthi.com are Final
                         </p>
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
                             <div class="p-3 bg-red-50 rounded-lg">
@@ -4948,7 +4948,7 @@ function getRefundPolicyPage() {
                         <i class="fas fa-scroll text-kailasa-gold mr-2"></i>
                         Understanding Our Policy
                     </h2>
-                    <p class="text-lg mb-3">We want to be completely transparent with you. All products and services offered through Akashabhairava.com are <strong>strictly non-refundable and non-cancellable</strong>.</p>
+                    <p class="text-lg mb-3">We want to be completely transparent with you. All products and services offered through Jeevanmukthi.com are <strong>strictly non-refundable and non-cancellable</strong>.</p>
                     <p class="mb-3">This policy applies to all offerings, including:</p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 ml-6">
                         <div class="flex items-start">
@@ -5044,7 +5044,7 @@ function getRefundPolicyPage() {
                     </h2>
                     <p class="mb-3">Before making a purchase, please ensure you fully understand this policy. If you have any questions or concerns:</p>
                     <div class="bg-kailasa-cream rounded-lg p-4 space-y-2">
-                        <p><strong>Email:</strong> <a href="mailto:support@akashabhairava.com" class="text-kailasa-gold hover:underline font-bold">support@akashabhairava.com</a></p>
+                        <p><strong>Email:</strong> <a href="mailto:support@jeevanmukthi.com" class="text-kailasa-gold hover:underline font-bold">support@jeevanmukthi.com</a></p>
                         <p><strong>Phone:</strong> <a href="tel:+17138321213" class="text-kailasa-gold hover:underline font-bold">+1 713 832 1213</a></p>
                         <p class="text-sm text-gray-600 mt-2">We typically respond within 24-48 hours</p>
                     </div>
